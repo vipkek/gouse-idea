@@ -27,14 +27,17 @@
     <p><code>gouse: Toggle ‘declared and not used’ errors</code> toggles the errors in a file.</p>
     <p>The plugin also adds a light-bulb quick action that runs <code>gouse</code> for the current file.</p>
     <p>You can run the same action from the editor right-click context menu or from Find Action.</p>
+    <p>The editor menu and Find Action work on local <code>.go</code> files without the JetBrains Go plugin. The quick action for unused variables relies on diagnostics from Go language support.</p>
     <p>If <code>gouse</code> is missing, the plugin can offer a one-click install. That still requires the Go toolchain to be available on your <code>PATH</code>.</p>
     <p>If <code>gouse</code> is installed somewhere non-standard, set the executable path in <code>Settings | Tools | gouse</code>.</p>
     <p>By default, if <code>gouse.path</code> is empty and <code>gouse</code> is already installed, the plugin tries to update <code>gouse</code> to the latest version in the background on startup. You can disable this with the startup auto-update checkbox in settings.</p>
   ]]></description>
+  <change-notes><![CDATA[
+    <p>Run gouse on local <code>.go</code> files in Go-capable IDEs without installing the JetBrains Go plugin. Updated message loading for IntelliJ IDEA 2026.3.</p>
+  ]]></change-notes>
 
   <depends>com.intellij.modules.platform</depends>
   <depends>com.intellij.modules.go-capable</depends>
-  <depends>org.jetbrains.plugins.go</depends>
 
   <extensions defaultExtensionNs="com.intellij">
     <applicationService serviceImplementation="com.looshch.gouse.idea.services.GouseSettingsService"/>

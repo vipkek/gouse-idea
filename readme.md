@@ -38,6 +38,10 @@ current file.
 You can run the same action from the editor right-click context menu or from
 Find Action.
 
+The editor menu and Find Action work on local `.go` files without the
+JetBrains Go plugin. The quick action for unused variables relies on
+diagnostics from Go language support.
+
 If `gouse` is missing, the plugin can offer a one-click install. That still
 requires the Go toolchain to be available on your `PATH`.
 

@@ -21,7 +21,6 @@ dependencies {
 
     intellijPlatform {
         goland(providers.gradleProperty("platformVersion").get())
-        bundledPlugin("org.jetbrains.plugins.go")
     }
 }
 
@@ -51,6 +50,7 @@ intellijPlatform {
             create(IntelliJPlatformType.IntellijIdea, "261.25134.12")
             create(IntelliJPlatformType.IntellijIdea, "262.5752.32")
             create(IntelliJPlatformType.IntellijIdea, "262.6228.19")
+            create(IntelliJPlatformType.IntellijIdea, "2026.3")
         }
     }
     publishing {
