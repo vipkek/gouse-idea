@@ -10,11 +10,12 @@ import kotlin.test.assertNotNull
 
 class PluginMetadataParityTest {
     @Test
-    fun `plugin xml declares strict go compatibility dependencies`() {
+    fun `plugin requires a Go-capable IDE without requiring the Go plugin`() {
         val pluginXml = loadResourceText("META-INF/plugin.xml")
 
+        assertContains(pluginXml, "<depends>com.intellij.modules.platform</depends>")
         assertContains(pluginXml, "<depends>com.intellij.modules.go-capable</depends>")
-        assertContains(pluginXml, "<depends>org.jetbrains.plugins.go</depends>")
+        assertFalse("<depends>org.jetbrains.plugins.go</depends>" in pluginXml)
     }
 
     @Test
